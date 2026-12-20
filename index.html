@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comida</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#34502b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comida">
+<style>html,body{margin:0;height:100%;background:#f6f7f3}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<iframe id="app" title="Comida de la semana"></iframe>
+<script>
+// 1) Pega aquí la dirección /exec de tu implementación de Apps Script:
+const URL_APP = 'https://script.google.com/macros/s/AKfycbwq_2MyCtvGXfZMw5pdfIbmKfrE1oYyx9k0fPcdZqwyf7K-7nA5lrD4oN_3NHGsTeTviA/exec';
+// En iPad y iPhone, Safari bloquea la sesión de Google dentro de un iframe (error 401):
+// por eso allí el lanzador salta directamente a la dirección /exec.
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios) { location.replace(URL_APP); } else { document.getElementById('app').src = URL_APP; }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
